@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Header -->
+        <header class="header">
+            <h1>📋 Job Application Tracker</h1>
+            <p class="subtitle">Track your job applications efficiently</p>
+        </header>
+
+        <!-- Controls Section -->
+        <div class="controls">
+            <!-- Add Job Button -->
+            <button id="addJobBtn" class="btn btn-primary">+ Add New Application</button>
+            
+            <!-- Search Bar -->
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search by company or job title..."
+                    class="search-input"
+                >
+            </div>
+            
+            <!-- Status Filter -->
+            <div class="filter-group">
+                <label for="statusFilter">Filter by Status:</label>
+                <select id="statusFilter" class="filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Offer">Offer</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalJobs">0</div>
+                <div class="stat-label">Total Applications</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="appliedCount">0</div>
+                <div class="stat-label">Applied</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="interviewCount">0</div>
+                <div class="stat-label">Interviews</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="offerCount">0</div>
+                <div class="stat-label">Offers</div>
+            </div>
+        </div>
+
+        <!-- Jobs Grid (where job cards will appear) -->
+        <div id="jobsContainer" class="jobs-grid">
+            <!-- Job cards will be inserted here by JavaScript -->
+        </div>
+
+        <!-- Empty State (shown when no jobs) -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">📭</div>
+            <h3>No applications yet</h3>
+            <p>Click "Add New Application" to get started tracking your job search!</p>
+        </div>
+
+    </div>
+
+    <!-- Modal for Add/Edit Job -->
+    <div id="jobModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Application</h2>
+                <span class="close">&times;</span>
+            </div>
+            
+            <form id="jobForm">
+                <!-- Hidden field to store job ID when editing -->
+                <input type="hidden" id="jobId">
+                
+                <div class="form-group">
+                    <label for="companyName">Company Name *</label>
+                    <input 
+                        type="text" 
+                        id="companyName" 
+                        required 
+                        placeholder="e.g., Google"
+                        class="form-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="jobTitle">Job Title *</label>
+                    <input 
+                        type="text" 
+                        id="jobTitle" 
+                        required 
+                        placeholder="e.g., Junior Web Developer"
+                        class="form-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status *</label>
+                    <select id="status" required class="form-input">
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="applicationDate">Application Date *</label>
+                    <input 
+                        type="date" 
+                        id="applicationDate" 
+                        required 
+                        class="form-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes (Optional)</label>
+                    <textarea 
+                        id="notes" 
+                        rows="4" 
+                        placeholder="Add any notes about this application..."
+                        class="form-input"
+                    ></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Save Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification (for success/error messages) -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Link to JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
